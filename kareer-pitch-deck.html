@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kareer — Investor Pitch Deck</title>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@500,700,800&f[]=general-sans@400,500,600&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#e9edf5; --bg2:#f4f6fb; --card:#fff; --ink:#0e1526; --ink2:#1a2440;
+  --muted:#5a6376; --faint:#8b93a6; --line:rgba(16,26,54,.10); --line2:rgba(16,26,54,.06);
+  --navy:#0e1a38; --blue:#4f7dff; --blue2:#6aa8ff; --peach:#ff9e6b;
+  --grad:linear-gradient(115deg,#1d2b56,#4f7dff 55%,#6aa8ff);
+  --sh-sm:0 1px 2px rgba(16,26,54,.04),0 4px 12px rgba(16,26,54,.05);
+  --sh-md:0 2px 6px rgba(16,26,54,.05),0 14px 36px -12px rgba(16,26,54,.16);
+  --display:"Cabinet Grotesk",system-ui,sans-serif; --body:"General Sans",system-ui,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;line-height:1.5}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+
+/* deck */
+.deck{scroll-snap-type:y mandatory;height:100vh;overflow-y:scroll;scroll-behavior:smooth}
+.slide{position:relative;min-height:100vh;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(40px,7vw,110px) clamp(28px,8vw,130px);overflow:hidden;
+  background:radial-gradient(120% 90% at 50% -10%,#f6f8fc,var(--bg) 52%,#dfe6f1 100%)}
+.slide+.slide{border-top:1px solid var(--line2)}
+.slide__glow{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;z-index:0}
+.g-blue{width:46vw;height:46vw;top:-14vw;left:-8vw;background:radial-gradient(circle,rgba(79,125,255,.28),transparent 66%)}
+.g-peach{width:34vw;height:34vw;bottom:-10vw;right:-8vw;background:radial-gradient(circle,rgba(255,158,107,.22),transparent 66%)}
+.slide__grid{position:absolute;inset:0;z-index:0;opacity:.5;
+  background-image:linear-gradient(rgba(20,32,66,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(20,32,66,.04) 1px,transparent 1px);
+  background-size:58px 58px;mask-image:radial-gradient(ellipse 90% 70% at 50% 40%,#000 30%,transparent 80%);
+  -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 40%,#000 30%,transparent 80%)}
+.inner{position:relative;z-index:2;max-width:1080px;margin:0 auto;width:100%}
+
+.kicker{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:13px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--blue);margin-bottom:22px}
+.kicker::before{content:"";width:22px;height:1.5px;background:var(--blue)}
+h1{font-family:var(--display);font-weight:800;letter-spacing:-.03em;line-height:1.02;font-size:clamp(34px,5.6vw,72px)}
+h2{font-family:var(--display);font-weight:700;letter-spacing:-.025em;line-height:1.06;font-size:clamp(28px,4.4vw,52px)}
+.lead{font-size:clamp(16px,1.7vw,21px);color:var(--muted);max-width:760px;margin-top:18px}
+.eyebrow-pill{display:inline-flex;align-items:center;gap:9px;padding:7px 15px;border-radius:100px;background:rgba(255,255,255,.7);
+  border:1px solid var(--line);font-size:13.5px;font-weight:500;color:var(--ink2);box-shadow:var(--sh-sm)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--blue)}
+
+/* logo mark */
+.mark{display:inline-grid;place-items:center;filter:drop-shadow(0 8px 18px rgba(28,42,82,.28))}
+.brandrow{display:flex;align-items:center;gap:14px}
+.brandrow b{font-family:var(--display);font-weight:700;font-size:clamp(26px,3vw,40px);letter-spacing:-.02em}
+
+/* grids & cards */
+.cols{display:grid;gap:18px;margin-top:34px}
+.c2{grid-template-columns:repeat(2,1fr)} .c3{grid-template-columns:repeat(3,1fr)} .c4{grid-template-columns:repeat(4,1fr)}
+.card{background:linear-gradient(180deg,var(--card),#fbfcfe);border:1px solid var(--line2);border-radius:18px;
+  padding:24px;box-shadow:var(--sh-sm)}
+.card h3{font-family:var(--display);font-weight:700;font-size:19px;margin-bottom:7px;letter-spacing:-.01em}
+.card p{color:var(--muted);font-size:14.5px}
+.card .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:14px;color:var(--blue);
+  background:linear-gradient(180deg,#fff,#eef3ff);border:1px solid var(--line2)}
+.card .ic svg{width:22px;height:22px}
+
+/* big stats */
+.statn{font-family:var(--display);font-weight:800;letter-spacing:-.02em;font-size:clamp(32px,4vw,48px);
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.statlabel{font-size:14px;color:var(--muted);margin-top:6px}
+.src{font-size:11.5px;color:var(--faint);margin-top:10px;font-style:italic}
+
+/* bullet list */
+.blist{list-style:none;margin-top:28px;display:grid;gap:14px;max-width:840px}
+.blist li{display:flex;gap:14px;font-size:clamp(15px,1.5vw,17.5px);color:var(--ink2)}
+.blist li::before{content:"";flex:none;width:9px;height:9px;margin-top:8px;border-radius:3px;transform:rotate(45deg);
+  background:var(--grad);box-shadow:0 0 8px rgba(79,125,255,.4)}
+.blist b{color:var(--ink)}
+.tag{font-size:12px;color:var(--faint)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.step{position:relative;padding:26px 22px;border-radius:18px;background:linear-gradient(180deg,var(--card),#fbfcfe);
+  border:1px solid var(--line2);box-shadow:var(--sh-sm)}
+.step .n{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-family:var(--display);
+  font-weight:700;color:#fff;background:linear-gradient(135deg,#243567,#0e1a38);margin-bottom:14px}
+.step h3{font-family:var(--display);font-weight:700;font-size:18px;margin-bottom:7px}
+.step p{color:var(--muted);font-size:14.5px}
+
+/* market bars */
+.market{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;margin-top:34px;align-items:center}
+.tam{display:grid;gap:14px}
+.tier{background:linear-gradient(180deg,var(--card),#fbfcfe);border:1px solid var(--line2);border-radius:14px;padding:16px 20px;box-shadow:var(--sh-sm)}
+.tier .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.tier strong{font-family:var(--display);font-weight:700;font-size:clamp(22px,2.6vw,30px);color:var(--ink)}
+.tier span{font-weight:600;color:var(--blue);font-size:13px;letter-spacing:.06em}
+.tier p{color:var(--muted);font-size:13.5px;margin-top:4px}
+.tbar{height:8px;border-radius:100px;background:#e3e9f5;margin-top:12px;overflow:hidden}
+.tbar i{display:block;height:100%;border-radius:100px;background:var(--grad)}
+
+/* comparison table */
+.matrix{margin-top:30px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);box-shadow:var(--sh-sm)}
+.matrix table{width:100%;border-collapse:collapse;font-size:14.5px}
+.matrix th,.matrix td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line2)}
+.matrix thead th{background:#f2f5fb;font-weight:600;color:var(--ink2);font-size:12.5px;letter-spacing:.04em;text-transform:uppercase}
+.matrix tbody tr:last-child td{border-bottom:none}
+.matrix .yes{color:#1f9d6b;font-weight:600} .matrix .no{color:#c2502f}
+.matrix .kr{background:rgba(79,125,255,.07)} .matrix .kr td{font-weight:600;color:var(--ink)}
+
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:34px}
+.ph{padding:18px 16px;border-radius:14px;border:1px solid var(--line2);background:linear-gradient(180deg,var(--card),#fbfcfe);box-shadow:var(--sh-sm)}
+.ph span{font-size:11.5px;font-weight:600;color:var(--blue);letter-spacing:.06em}
+.ph h4{font-family:var(--display);font-weight:700;font-size:15px;margin:6px 0 4px} .ph p{font-size:12.5px;color:var(--muted)}
+
+.note{margin-top:30px;font-size:12.5px;color:var(--faint);max-width:840px;border-top:1px solid var(--line2);padding-top:14px}
+.fill{color:var(--peach);font-weight:600}
+
+/* nav chrome */
+.progress{position:fixed;top:0;left:0;height:3px;background:var(--grad);z-index:50;width:0;transition:width .25s var(--ease)}
+.counter{position:fixed;bottom:22px;right:26px;z-index:50;font-size:13px;font-weight:600;color:var(--ink2);
+  background:rgba(255,255,255,.8);border:1px solid var(--line);border-radius:100px;padding:7px 14px;box-shadow:var(--sh-sm);backdrop-filter:blur(8px)}
+.dots{position:fixed;top:50%;right:20px;transform:translateY(-50%);z-index:50;display:flex;flex-direction:column;gap:10px}
+.dots button{width:9px;height:9px;border-radius:50%;border:none;background:rgba(16,26,54,.2);cursor:pointer;transition:all .25s var(--ease);padding:0}
+.dots button.on{background:var(--blue);transform:scale(1.4)}
+.arrows{position:fixed;bottom:22px;left:26px;z-index:50;display:flex;gap:8px}
+.arrows button{width:40px;height:40px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.85);
+  cursor:pointer;display:grid;place-items:center;color:var(--ink2);box-shadow:var(--sh-sm);transition:.2s}
+.arrows button:hover{color:var(--blue);border-color:var(--blue)}
+.brandtiny{position:fixed;top:18px;left:26px;z-index:50;display:flex;align-items:center;gap:8px;font-family:var(--display);font-weight:700;font-size:15px;opacity:.8}
+
+@media(max-width:820px){
+  .c2,.c3,.c4,.steps,.road,.market{grid-template-columns:1fr}
+  .dots{display:none}
+  .slide{padding:90px 26px 80px}
+}
+
+/* print → PDF (one slide per page, landscape) */
+@media print{
+  @page{size:1280px 720px;margin:0}
+  .progress,.counter,.dots,.arrows,.brandtiny{display:none!important}
+  .deck{height:auto;overflow:visible}
+  .slide{height:720px;min-height:720px;page-break-after:always;break-after:page}
+  .slide__glow{filter:blur(50px)}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="brandtiny"><span class="grad">Kareer</span></div>
+
+<div class="deck" id="deck">
+
+  <!-- 1 · COVER -->
+  <section class="slide">
+    <span class="slide__glow g-blue"></span><span class="slide__glow g-peach"></span><div class="slide__grid"></div>
+    <div class="inner">
+      <div class="brandrow" style="margin-bottom:34px">
+        <span class="mark">
+          <svg viewBox="0 0 40 40" width="56" height="56" fill="none">
+            <rect x="1.25" y="1.25" width="37.5" height="37.5" rx="11" fill="#0e1a38" stroke="url(#e1)" stroke-width="1.2"/>
+            <path d="M15 11.5V28.5M15 20.4L23.2 11.8M15 19.6L26.6 27.7" stroke="url(#k1)" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="27" cy="11.6" r="2.4" fill="#ff9e6b"/>
+            <defs><linearGradient id="e1" x1="2" y1="2" x2="38" y2="38" gradientUnits="userSpaceOnUse"><stop stop-color="#5c7cff"/><stop offset="1" stop-color="#1c2a52"/></linearGradient>
+            <linearGradient id="k1" x1="15" y1="11" x2="27" y2="29" gradientUnits="userSpaceOnUse"><stop stop-color="#eaf0ff"/><stop offset="1" stop-color="#9db6ff"/></linearGradient></defs>
+          </svg>
+        </span>
+        <b>Kareer</b>
+      </div>
+      <h1>The operating system<br>for your entire <span class="grad">career.</span></h1>
+      <p class="lead">One AI-native platform that unifies guidance, skills, mentorship and opportunity — replacing a dozen disconnected apps with a single intelligent system.</p>
+      <div style="margin-top:40px;display:flex;gap:12px;flex-wrap:wrap">
+        <span class="eyebrow-pill"><span class="dot"></span>Investor Pitch · 2026</span>
+        <span class="eyebrow-pill">Pre-launch · Waitlist live</span>
+        <span class="eyebrow-pill">Confidential</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · PROBLEM -->
+  <section class="slide">
+    <span class="slide__glow g-peach"></span><div class="slide__grid"></div>
+    <div class="inner">
+      <span class="kicker">The problem</span>
+      <h2>The career world is <span class="grad">fragmented</span> — and it's failing people.</h2>
+      <p class="lead">People juggle one app for jobs, another for networking, another for their resume, learning, mentorship and salary data. Nothing connects — and growth falls through the cracks.</p>
+      <div class="cols c4">
+        <div class="card"><div class="statn">44%</div><div class="statlabel">of workers' core skills will be disrupted by 2027</div><div class="src">WEF, Future of Jobs 2023</div></div>
+        <div class="card"><div class="statn">6 in 10</div><div class="statlabel">workers need training before 2027 — but only half have access</div><div class="src">WEF, Future of Jobs 2023</div></div>
+        <div class="card"><div class="statn">37%</div><div class="statlabel">of professionals have a mentor, though 76% say it's vital</div><div class="src">Olivet Nazarene / CNBC survey</div></div>
+        <div class="card"><div class="statn">~7 sec</div><div class="statlabel">is all a recruiter spends scanning your resume</div><div class="src">Ladders eye-tracking study</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · WHY NOW -->
+  <section class="slide">
+    <span class="slide__glow g-blue"></span><div class="slide__grid"></div>
+    <div class="inner">
+      <span class="kicker">Why now</span>
+      <h2>The timing has <span class="grad">never been better.</span></h2>
+      <ul class="blist">
+        <li><span><b>AI makes a personal career coach possible at scale</b> for the first time — what cost $200/hr from a human coach is now instant and personalized.</span></li>
+        <li><span><b>Skills are changing faster than ever.</b> 23% of all jobs are expected to change by 2027. <span class="tag">— WEF, Future of Jobs 2023</span></span></li>
+        <li><span><b>Up to 375M workers</b> (14% of the global workforce) may need to switch occupational categories by 2030. <span class="tag">— McKinsey Global Institute</span></span></li>
+        <li><span><b>Careers are now managed online and globally</b> — LinkedIn alone has 1B+ members, proving demand for a career platform. <span class="tag">— LinkedIn</span></span></li>
+        <li><span><b>A generation fluent in subscriptions and AI tools</b> is ready to pay for tools that get them hired.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4 · SOLUTION -->
+  <section class="slide">
+    <span class="slide__glow g-blue"></span><span class="slide__glow g-peach"></span><div class="slide__grid"></div>
+    <div class="inner">
+      <span class="kicker">The solution</span>
+      <h2>Kareer — the <span class="grad">Career Operating System.</span></h2>
+      <p class="lead">One intelligent system that unifies everything a career needs. Three connected pillars hook users from day one — and it doesn't just advise, it <b>acts</b>.</p>
+      <div class="cols c3">
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l1.8 4.4L18 9l-4.2 1.6L12 15l-1.8-4.4L6 9l4.2-1.6L12 3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="18.5" cy="17.5" r="2.2" stroke="currentColor" stroke-width="1.6"/></svg></div>
+          <h3>AI Career Assistant</h3><p>A personal AI coach that maps your next move and tells you exactly what to do.</p>
+        </div>
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M5 20V12M12 20V5M19 20v-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M3.5 9.5l4-3 4 2.5 6-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3>Skill Gap + Path</h3><p>Shows the exact skills between you and your target role — and the path to close them.</p>
+        </div>
+        <div class="card">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="8.5" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 19a5.5 5.5 0 0111 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M16 6.2a3 3 0 010 5.6M17.5 19a5.5 5.5 0 00-3-4.9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+          <h3>Mentor Marketplace</h3><p>Book and meet verified mentors who've walked your path — advice becomes action.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · HOW IT WORKS -->
+  <section class="slide">
+    <span class="slide__glow g-blue"></span><div class="slide__grid"></div>
+    <div class="inner">
+      <span class="kicker">Product · how it works</span>
+      <h2>From <span class="grad">“I'm lost”</span> to hired — in one flow.</h2>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><h3>Set your goal</h3><p>Tell Kareer where you want to go. The AI reads your profile, skills and history, and maps the target role.</p></div>
+        <div class="step"><div class="n">2</div><h3>See your gaps + path</h3><p>Kareer exposes the exact skills standing in your way and builds a clear, personalized plan to close them.</p></div>
+        <div class="step"><div class="n">3</div><h3>Act — with mentors</h3><p>Book a verified mentor when you need a human, and get matched to the right opportunities as you grow.</p></div>
+      </div>
+      <p class="note"><b style="color:var(--ink)">The key insight:</b> the AI coach delivers value <b style="color:var(--ink)">solo (single-player)</b> from day one — mentorship and jobs layer on top. That's how we escape the two-sided cold-start trap.</p>
+    </div>
+  </section>
+
+  <!-- 6 · MARKET -->
+  <section class="slide">
+    <span class="slide__glow g-peach"></span><div class="slide__grid"></div>
+    <div class="inner">
+      <span class="kicker">Market</span>
+      <h2>A massive, <span class="grad">growing talent economy.</span></h2>
+      <div class="market">
+        <div class="tam">
+          <div class="tier"><div class="row"><strong>$500B+</strong><span>TAM</span></div><p>Global talent &amp; career economy — recruitment (~$200B) + professional learning/EdTech (~$250B) + HR tech (~$40B).</p><div class="tbar"><i style="width:100%"></i></div></div>
+          <div class="tier"><div class="row"><strong>~$60B</strong><span>SAM</span></div><p>Digital career services for individuals — subscriptions, mentorship and job-matching worldwide.</p><div class="tbar"><i style="width:62%"></i></div></div>
+          <div class="tier"><div class="row"><strong>~$2B</strong><span>SOM (5-yr)</span></div><p>Realistic early capture: a global niche of active job seekers and switchers on a freemium model.</p><div class="tbar"><i style="width:18%"></i></div></div>
+        </div>
+        <div>
+          <ul class="blist" style="margin-top:0">
+            <li><span><b>EdTech</b> ~$250B (2024) → projected <b>$600B+ by 2030</b>. <span class="tag">— industry research</span></span></li>
+            <li><span><b>Online recruitment</b> ~$34B, growing ~7% CAGR. <span class="tag">— market research</span></span></li>
+            <li><span><b>Online mentoring/coaching</b> growing ~15%+ CAGR. <span class="tag">— market research</span></span></li>
+            <li><span><b>1B+ LinkedIn members</b> prove the appetite for a career platform. <span class="tag">— LinkedIn</span></span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="note">Figures are approximate, drawn from public reports (WEF, McKinsey, LinkedIn) and market-research aggregators (Grand View / Statista-style). <span class="fill">Verify exact figures and dates before a live raise.</span></p>
+    </div>
+  </section>
+
+  <!-- 7 · BUSINESS MODEL -->
+  <section class="slide">
+    <span class="slide__glow g-blue"></span><div class="slide__grid"></div>
+    <div class="inner">
+      <span class="kicker">Business model</span>
+      <h2>Multiple, <span class="grad">compounding revenue streams.</span></h2>
+      <div class="cols c3">
+        <div class="card"><h3>Freemium subscription</h3><p>Free tier to pull users in. Pro: <b>$5–10/mo</b> students (internships), <b>$15–20/mo</b> professional job seekers.</p></div>
+        <div class="card"><h3>Mentor commission</h3><p>A <b>15–25% cut</b> of every paid mentor session. Scales with marketplace activity.</p></div>
+        <div class="card"><h3>Employer / hiring fees</h3><p>Companies pay for job posts and candidate access. High-ticket B2B, added as the candidate pool grows.</p></div>
+      </div>
+      <ul class="blist" style="margin-top:26px">
+        <li><span><b>First revenue engine: Pro AI subscription</b> — recurring from day one, no marketplace density required.</span></li>
+        <li><span><b>Then mentor commissions</b> as the network fills, <b>then employer fees</b> as candidate supply grows — three stacked streams.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 8 · GO TO MARKET -->
+  <section class="slide">
+    <span class="slide__glow g-peach"></span><div class="slide__grid"></div>
+    <div class="inner">
+      <span class="kicker">Go-to-market</span>
+      <h2>Land with job seekers, <span class="grad">grow through community.</span></h2>
+      <div class="cols c2">
+        <div class="card"><h3>The wedge (first 3 months)</h3><p><b>AI Coach + Mentors.</b> The smallest sharp launch that delivers real value and earns revenue early — aimed squarely at active job seekers and switchers.</p></div>
+        <div class="card"><h3>First 1,000 users</h3><p><b>TikTok / Instagram / Reels</b> (career + AI content with viral potential) and <b>universities &amp; student clubs</b> (high-trust, concentrated demand). Global, AI/remote-first.</p></div>
+        <div class="card"><h3>Beachhead audience</h3><p>Job seekers &amp; career switchers — urgent pain, clear willingness to pay to get hired and qualified.</p></div>
+        <div class="card"><h3>Already in motion</h3><p>A live <b>waitlist</b> is collecting real signups today — a warm list to batch-onboard both users and mentors at launch.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 · COMPETITION -->
+  <section class="slide">
+    <div class="slide__grid"></div><span class="slide__glow g-blue"></span>
+    <div class="inner">
+      <span class="kicker">Competition</span>
+      <h2>Everyone owns a piece. <span class="grad">No one owns the system.</span></h2>
+      <div class="matrix">
+        <table>
+          <thead><tr><th>Player</th><th>Jobs</th><th>AI guidance</th><th>Mentors</th><th>Skills/learning</th><th>One system</th></tr></thead>
+          <tbody>
+            <tr><td>LinkedIn</td><td class="yes">●</td><td class="no">—</td><td class="no">—</td><td class="no">~</td><td class="no">—</td></tr>
+            <tr><td>Indeed</td><td class="yes">●</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="no">—</td></tr>
+            <tr><td>ChatGPT</td><td class="no">—</td><td class="yes">●</td><td class="no">—</td><td class="no">~</td><td class="no">—</td></tr>
+            <tr><td>Coursera</td><td class="no">—</td><td class="no">—</td><td class="no">—</td><td class="yes">●</td><td class="no">—</td></tr>
+            <tr><td>ADPList / Fiverr</td><td class="no">—</td><td class="no">—</td><td class="yes">●</td><td class="no">—</td><td class="no">—</td></tr>
+            <tr class="kr"><td>Kareer</td><td class="yes">●</td><td class="yes">●</td><td class="yes">●</td><td class="yes">●</td><td class="yes">●</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Users today stitch 5+ free tools together. Kareer is the <b style="color:var(--ink)">connected layer</b>: all-in-one · personalized to you · acts (not just advises) · real mentors and jobs attached.</p>
+    </div>
+  </section>
+
+  <!-- 10 · MOAT -->
+  <section class="slide">
+    <span class="slide__glow g-blue"></span><div class="slide__grid"></div>
+    <div class="inner">
+      <span class="kicker">Why we win over time</span>
+      <h2>A moat that <span class="grad">compounds with scale.</span></h2>
+      <div class="cols c3">
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none"><path d="M5 20V12M12 20V5M19 20v-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M3.5 9.5l4-3 4 2.5 6-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div><h3>Career-path data</h3><p>Proprietary data on skills → roles → salaries. The AI gets smarter and more accurate with every user.</p></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="5" r="2.2" stroke="currentColor" stroke-width="1.6"/><circle cx="5" cy="17" r="2.2" stroke="currentColor" stroke-width="1.6"/><circle cx="19" cy="17" r="2.2" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 6.8L6.4 15M13.5 6.8L17.6 15M7 17h10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><h3>Mentor network</h3><p>A verified mentor base is slow and costly to rebuild — classic two-sided network effects.</p></div>
+        <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="3.4" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 20a6.5 6.5 0 0113 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div><h3>Living Portfolio lock-in</h3><p>Each user's profile grows with every win — leaving means losing your entire career history.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 · TRACTION -->
+  <section class="slide">
+    <span class="slide__glow g-peach"></span><div class="slide__grid"></div>
+    <div class="inner">
+      <span class="kicker">Traction</span>
+      <h2>Pre-launch, <span class="grad">already validating.</span></h2>
+      <div class="cols c3">
+        <div class="card"><div class="statn">Live</div><div class="statlabel">Waitlist deployed and collecting real signups today</div></div>
+        <div class="card"><div class="statn">Built</div><div class="statlabel">Product foundation shipped — landing experience + backend</div></div>
+        <div class="card"><div class="statn"><span class="fill">[ add ]</span></div><div class="statlabel">Early signups, mentor LOIs, or design-partner interest</div></div>
+      </div>
+      <p class="note"><span class="fill">Fill in your real numbers here</span> before presenting — current waitlist count, any early mentor commitments, social following, or a pilot. Investors reward momentum, even small.</p>
+    </div>
+  </section>
+
+  <!-- 12 · VISION / ROADMAP -->
+  <section class="slide">
+    <span class="slide__glow g-blue"></span><div class="slide__grid"></div>
+    <div class="inner">
+      <span class="kicker">Vision</span>
+      <h2>The <span class="grad">home base for every career</span> on earth.</h2>
+      <p class="lead">In five years, Kareer is the best place in the world to find a job, connect with mentors, and find like-minded people — the career home base of the AI era.</p>
+      <div class="road">
+        <div class="ph"><span>NOW</span><h4>AI Coach + Mentors</h4><p>The wedge. Single-player AI value + verified mentor bookings.</p></div>
+        <div class="ph"><span>NEXT</span><h4>Jobs + Resume + Skills</h4><p>Smart matching, AI resume, skill-gap plans.</p></div>
+        <div class="ph"><span>THEN</span><h4>Networking + Learning</h4><p>Community and a connected learning hub.</p></div>
+        <div class="ph"><span>SCALE</span><h4>Employer side</h4><p>Dashboard + hiring — monetize the demand side.</p></div>
+        <div class="ph"><span>OS</span><h4>Wallet + Analytics</h4><p>Payments, earnings, full career analytics.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 · THE ASK -->
+  <section class="slide">
+    <span class="slide__glow g-blue"></span><span class="slide__glow g-peach"></span><div class="slide__grid"></div>
+    <div class="inner">
+      <span class="kicker">The ask</span>
+      <h2>Join us in building <span class="grad">Kareer.</span></h2>
+      <p class="lead">We're raising <span class="fill">[ $ amount ]</span> to launch the AI Coach + Mentors wedge, seed our first mentor cohort, and reach our first <span class="fill">[ N ]</span> users over the next <span class="fill">[ N ]</span> months.</p>
+      <div class="cols c3">
+        <div class="card"><h3>Product &amp; engineering</h3><p>Ship the wedge and the AI coaching engine.</p></div>
+        <div class="card"><h3>Mentor seeding</h3><p>Hand-recruit a high-quality founding mentor cohort.</p></div>
+        <div class="card"><h3>Growth</h3><p>Content engine across TikTok/IG + university partnerships.</p></div>
+      </div>
+      <p class="note"><span class="fill">Add your team, funding amount, and 12–18 month milestones here.</span> Investors back founders who know their wedge and their risks — your biggest risk (two-sided cold start) and the plan to beat it are already built into this story.</p>
+    </div>
+  </section>
+
+  <!-- 14 · CLOSING -->
+  <section class="slide">
+    <span class="slide__glow g-blue"></span><span class="slide__glow g-peach"></span><div class="slide__grid"></div>
+    <div class="inner" style="text-align:center">
+      <span class="mark" style="margin:0 auto 26px">
+        <svg viewBox="0 0 40 40" width="64" height="64" fill="none">
+          <rect x="1.25" y="1.25" width="37.5" height="37.5" rx="11" fill="#0e1a38" stroke="url(#e2)" stroke-width="1.2"/>
+          <path d="M15 11.5V28.5M15 20.4L23.2 11.8M15 19.6L26.6 27.7" stroke="url(#k2)" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="27" cy="11.6" r="2.4" fill="#ff9e6b"/>
+          <defs><linearGradient id="e2" x1="2" y1="2" x2="38" y2="38" gradientUnits="userSpaceOnUse"><stop stop-color="#5c7cff"/><stop offset="1" stop-color="#1c2a52"/></linearGradient>
+          <linearGradient id="k2" x1="15" y1="11" x2="27" y2="29" gradientUnits="userSpaceOnUse"><stop stop-color="#eaf0ff"/><stop offset="1" stop-color="#9db6ff"/></linearGradient></defs>
+        </svg>
+      </span>
+      <h2>Let's build the <span class="grad">future of careers.</span></h2>
+      <p class="lead" style="margin-left:auto;margin-right:auto">Kareer — the AI Career Operating System.</p>
+      <div style="margin-top:30px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <span class="eyebrow-pill"><span class="dot"></span>basselkotaiche@gmail.com</span>
+        <span class="eyebrow-pill">Thank you</span>
+      </div>
+      <p class="note" style="margin:30px auto 0;text-align:center">Sources: World Economic Forum (Future of Jobs 2023), McKinsey Global Institute, LinkedIn, Ladders, Olivet Nazarene/CNBC, and public market-research aggregators. Figures are approximate — verify before external use.</p>
+    </div>
+  </section>
+
+</div>
+
+<div class="counter" id="counter">01 / 14</div>
+<div class="arrows">
+  <button id="prev" aria-label="Previous slide"><svg viewBox="0 0 16 16" width="16" height="16" fill="none"><path d="M10 3L5 8l5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button id="next" aria-label="Next slide"><svg viewBox="0 0 16 16" width="16" height="16" fill="none"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+<div class="dots" id="dots"></div>
+
+<script>
+const deck = document.getElementById('deck');
+const slides = [...document.querySelectorAll('.slide')];
+const counter = document.getElementById('counter');
+const progress = document.getElementById('progress');
+const dotsWrap = document.getElementById('dots');
+let cur = 0;
+
+slides.forEach((_, i) => {
+  const b = document.createElement('button');
+  b.addEventListener('click', () => go(i));
+  dotsWrap.appendChild(b);
+});
+const dots = [...dotsWrap.children];
+
+function go(i){ i = Math.max(0, Math.min(slides.length - 1, i)); slides[i].scrollIntoView({behavior:'smooth'}); }
+document.getElementById('next').addEventListener('click', () => go(cur + 1));
+document.getElementById('prev').addEventListener('click', () => go(cur - 1));
+addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(cur + 1); }
+  if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(cur - 1); }
+  if (e.key === 'Home') go(0);
+  if (e.key === 'End') go(slides.length - 1);
+});
+
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(en => {
+    if (en.isIntersecting) {
+      cur = slides.indexOf(en.target);
+      const n = String(cur + 1).padStart(2,'0');
+      counter.textContent = `${n} / ${String(slides.length).padStart(2,'0')}`;
+      progress.style.width = ((cur + 1) / slides.length * 100) + '%';
+      dots.forEach((d, i) => d.classList.toggle('on', i === cur));
+    }
+  });
+}, { root: deck, threshold: 0.55 });
+slides.forEach(s => obs.observe(s));
+</script>
+</body>
+</html>
